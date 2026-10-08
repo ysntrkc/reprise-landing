@@ -154,3 +154,60 @@ h3 { font: 600 1.25rem/1.5rem var(--sans); }
   border: 1px solid var(--line-strong);
   border-radius: 2px;
 }
+
+.points { list-style: none; padding: 0; display: grid; gap: 16px; max-width: 34em; }
+.points li { padding-left: 16px; border-left: 2px solid var(--line); color: var(--text-muted); }
+.points strong { color: var(--text); font-weight: 600; }
+.stack { display: grid; gap: 16px; }
+.stack > * + * { margin-top: 0; }
+
+/* Live set: ExerciseCard + SetRow. A rough stand-in until UI phase 3 has approved designs. */
+.m-exercise { margin-top: 8px; font: 600 1.5625rem/1.75rem var(--sans); }
+.m-target { margin-top: 4px; color: var(--text-muted); font: 600 1rem/1.25rem var(--display); font-variant-numeric: tabular-nums; }
+.m-sets { list-style: none; padding: 0; margin-top: 16px; border-top: 1px solid var(--line); }
+.m-set {
+  display: grid; grid-template-columns: 2ch 1fr 3ch; align-items: baseline; gap: 12px;
+  min-height: 48px; padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font: 600 1.25rem/1 var(--display); font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.m-set span:last-child { text-align: right; }
+.m-set.done { color: var(--text); }
+.m-set.live {
+  padding: 16px 12px 16px 8px;
+  background: var(--signal-tint);
+  border-left: 4px solid var(--signal);
+  color: var(--text);
+  font-size: clamp(2.25rem, 11vw, 3.0625rem);
+}
+
+/* Rest timer: RestTimerBar's clock and rule. Also a rough phase-3 stand-in. */
+.m-clock {
+  margin-top: 4px;
+  font: 700 clamp(4.5rem, 24vw, 7.5rem)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.m-rule { margin-top: 12px; height: 2px; background: var(--line); }
+.m-rule span { display: block; height: 100%; width: 66%; background: var(--signal); }
+.m-next { margin-top: 12px; color: var(--text-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+
+/* Plate loader: PlateCalculator, side-on (phase 2, approved). */
+.m-readout {
+  font: 700 clamp(3rem, 16vw, 4.75rem)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.m-readout small { margin-left: 6px; font-size: 0.4em; color: var(--text-muted); }
+.m-bar { display: flex; align-items: center; height: 120px; margin: 16px 0; }
+.m-bar b, .m-bar i { display: block; flex: none; }
+.m-shaft { flex: 1 1 auto !important; height: 6px; background: var(--text-subtle); }
+.m-collar { width: 10px; height: 28px; background: var(--text-subtle); }
+.m-sleeve { width: 28px; height: 12px; background: var(--text-subtle); }
+.m-bar i {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; margin-left: 2px; border-radius: 2px;
+  font: 700 0.8125rem/1 var(--display); font-style: normal;
+  writing-mode: vertical-rl;
+}
+.m-bar .p25 { width: 34px; background: var(--plate-25); color: var(--plate-label-light); }
+.m-bar .p15 { width: 24px; background: var(--plate-15); color: var(--plate-label-dark); }
