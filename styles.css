@@ -211,3 +211,33 @@ h3 { font: 600 1.25rem/1.5rem var(--sans); }
 }
 .m-bar .p25 { width: 34px; background: var(--plate-25); color: var(--plate-label-light); }
 .m-bar .p15 { width: 24px; background: var(--plate-15); color: var(--plate-label-dark); }
+
+/* AI chat. Neutral chat chrome; the Confirm is a secondary button, never a second signal fill. */
+.m-chat { display: grid; gap: 12px; }
+.m-msg { max-width: 88%; padding: 12px; border-radius: 2px; font-size: 0.9375rem; }
+.m-msg.you { justify-self: end; background: var(--raised); }
+.m-msg.ai { justify-self: start; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 12px; }
+.m-preview { padding: 12px; background: var(--surface); border: 1px solid var(--line-strong); }
+.m-exercise-sm { margin-top: 6px; font-weight: 600; }
+.m-fig { margin-top: 2px; font: 700 1.9375rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.m-confirm {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line-strong); border-radius: 2px; font-weight: 600;
+}
+
+/* Roadmap: a dashed border is Signal's own mark for "not there yet". */
+.cards { display: grid; gap: 16px; }
+.section > .cards { margin-top: 32px; }
+@media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { padding: 20px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 12px; align-content: start; }
+.card p { color: var(--text-muted); }
+.tag {
+  justify-self: start;
+  padding: 2px 6px;
+  border: 1px dashed var(--text-subtle);
+  border-radius: 2px;
+  font: 600 0.8125rem/1rem var(--display);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+#data .points { margin-top: 32px; }
