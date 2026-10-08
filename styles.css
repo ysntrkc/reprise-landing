@@ -153,6 +153,9 @@ h3 { font: 600 1.25rem/1.5rem var(--sans); }
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 2px;
+  /* Mockup figures size to the frame, not to the reader's text size: they are aria-hidden art,
+     and a rem floor grows with text zoom until the figures spill out of a 340px frame. */
+  container-type: inline-size;
 }
 
 .points { list-style: none; padding: 0; display: grid; gap: 16px; max-width: 34em; }
@@ -179,13 +182,13 @@ h3 { font: 600 1.25rem/1.5rem var(--sans); }
   background: var(--signal-tint);
   border-left: 4px solid var(--signal);
   color: var(--text);
-  font-size: clamp(2.25rem, 11vw, 3.0625rem);
+  font-size: min(3.0625rem, 14cqi);
 }
 
 /* Rest timer: RestTimerBar's clock and rule. Also a rough phase-3 stand-in. */
 .m-clock {
   margin-top: 4px;
-  font: 700 clamp(4.5rem, 24vw, 7.5rem)/1 var(--display);
+  font: 700 min(7.5rem, 33cqi)/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
 .m-rule { margin-top: 12px; height: 2px; background: var(--line); }
@@ -194,7 +197,7 @@ h3 { font: 600 1.25rem/1.5rem var(--sans); }
 
 /* Plate loader: PlateCalculator, side-on (phase 2, approved). */
 .m-readout {
-  font: 700 clamp(3rem, 16vw, 4.75rem)/1 var(--display);
+  font: 700 min(4.75rem, 24cqi)/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
 .m-readout small { margin-left: 6px; font-size: 0.4em; color: var(--text-muted); }
@@ -206,7 +209,7 @@ h3 { font: 600 1.25rem/1.5rem var(--sans); }
 .m-bar i {
   display: flex; align-items: center; justify-content: center;
   height: 100%; margin-left: 2px; border-radius: 2px;
-  font: 700 0.8125rem/1 var(--display); font-style: normal;
+  font: 700 13px/1 var(--display); font-style: normal;
   writing-mode: vertical-rl;
 }
 .m-bar .p25 { width: 34px; background: var(--plate-25); color: var(--plate-label-light); }
