@@ -2,9 +2,14 @@
 
 The landing page for [Reprise](https://github.com/ysntrkc/reprise), an offline-first training log
 for the web and Android that works with your AI assistant. Plain HTML and CSS, no build and no
-JavaScript; Cloudflare Pages serves this directory as it is.
+JavaScript.
 
 Preview: `python3 -m http.server 8000`, then open http://localhost:8000.
+
+Deploy: `npx wrangler deploy` (after `npx wrangler login`). Cloudflare serves this directory as a
+Worker with static assets only, described in `wrangler.jsonc`; its custom domain makes Cloudflare
+keep the DNS record for `reprise.fyi` itself. `.assetsignore` keeps the repository's own files
+off the site. A push to `main` does not deploy.
 
 Copies from the Reprise app repository, which stays their source of truth: when one changes there,
 copy it here too.

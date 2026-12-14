@@ -1,0 +1,8 @@
+// The landing page as a Worker with static assets only: no script runs. The custom domain
+// makes Cloudflare create and maintain the DNS record for reprise.fyi itself.
+{
+  "name": "reprise-landing",
+  "compatibility_date": "2026-12-08",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "reprise.fyi", "custom_domain": true }]
+}
